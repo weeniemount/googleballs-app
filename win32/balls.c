@@ -326,8 +326,8 @@ LRESULT __attribute__((stdcall)) Wndproc(
 			EndPaint(hwnd, &app.ps);
 			lastFrameTime = getTime();
 
-			// cap to 1000fps because it's too fast
-			double timeToSleep = (fpsLimitEnabled ? 33: 1)-(dt/1000);
+			// cap to 500fps because it's too fast
+			double timeToSleep = (fpsLimitEnabled ? 33: 2)-(dt/1000);
 			if(timeToSleep > 0) Sleep(timeToSleep);
 
 			return 0;
