@@ -32,6 +32,7 @@ We have:
 - Visual Studio Code (yes, its a visual studio code extension too) - VS Code
 - Universal Windows Platform (mainly for Windows Phone 10 but works on desktop too) - UWP
 - Windows Phone 8.1 (goog balls on wp8) - WP8
+- Win32 (like 64kb big and it runs on windows 2000 if you disable gdiplus) - Windows
 - PSP (ps vita and psp got google balls now) - PSP
 - webOS (google balls on the LG Electronics tv! thanks to @freesmart) - webOS
 - web (just open it in your browser https://googleballs.com. also can be installed as a PWA which works offline) - Chrome/ChromeOS
