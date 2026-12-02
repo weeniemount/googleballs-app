@@ -1,0 +1,5 @@
+*.exe
+*.o
+
+# vim loves swapfiles
+*.swp
