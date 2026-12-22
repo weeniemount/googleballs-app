@@ -198,20 +198,21 @@ document.addEventListener('DOMContentLoaded', function() {
 				this.a && I.removeChild(this.a);
 				this.a = null;
 			},
-			update: function() {
-				this.x += this.d;
-				this.y += this.g;
-				this.d = Math.min(50, Math.max(-50, (this.d + (A + E) / this.m) * 0.92));
-				this.g = Math.min(50, Math.max(-50, (this.g + C / this.m) * 0.92));
+			update: function(t) {
+				this.x += this.d * t;
+				this.y += this.g * t;
+				var f = Math.pow(0.92, t);
+				this.d = Math.min(50, Math.max(-50, (this.d + (A + E) / this.m) * f));
+				this.g = Math.min(50, Math.max(-50, (this.g + C / this.m) * f));
 				var a = v - this.x, d = w - this.y, b = Math.sqrt(a * a + d * d);
 				a /= b;
 				d /= b;
-				b < u ? (this.d -= a * this.o, this.g -= d * this.o, this.h += (0.005 - this.h) * 0.4, this.i = Math.max(0, this.i * 0.9 - 0.01), this.d *= 1 - this.i, this.g *= 1 - this.i) : (this.h += (this.H - this.h) * 0.005, this.i = Math.min(1, this.i + 0.03));
-				a = this.F - this.x;
+				b < u ? (this.d -= a * this.o * t, this.g -= d * this.o * t, this.h += (0.005 - this.h) * (1 - Math.pow(0.6, t)), this.i = Math.max(0, (this.i + 0.1) * Math.pow(0.9, t) - 0.1), this.d *= Math.pow(1 - this.i, t), this.g *= Math.pow(1 - this.i, t)) : (this.h += (this.H - this.h) * (1 - Math.pow(0.995, t)), this.i = Math.min(1, this.i + 0.03 * t));
+			a = this.F - this.x;
 				d = this.G - this.y;
 				b = Math.sqrt(a * a + d * d);
-				this.d += a * this.h;
-				this.g += d * this.h;
+				this.d += a * this.h * t;
+				this.g += d * this.h * t;
 				this.r = this.m + b / 8;
 				this.n = b < 0.3 && this.d < 0.3 && this.g < 0.3;
 				if (!this.n) {
@@ -237,6 +238,9 @@ document.addEventListener('DOMContentLoaded', function() {
 		};
 
 		window.updateOriginal = function() {
+			var now = performance.now();
+			var t = Math.min((now - originalLastFrame) / (1000 / 30), 3);
+			originalLastFrame = now;
 			var a = K(), d = a[0], b = a[1], a = a[2];
 			A = d - x;
 			C = b - y;
@@ -244,10 +248,10 @@ document.addEventListener('DOMContentLoaded', function() {
 			x = d;
 			y = b;
 			z = a;
-			u = Math.max(0, u - 2);
+			u = Math.max(0, u - 2 * t);
 			d = true;
 			for (b = 0; a = H[b++];)
-				a.update(), d &= a.n;
+				a.update(t), d &= a.n;
 			F = d ? 250 : 35;
 		};
 
